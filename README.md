@@ -46,6 +46,9 @@ pip install -e .
 
 Additional targets `yadg[testing]` and `yadg[docs]` are available and can be specified in the above commands, if testing and/or documentation capabilities are required.
 
+> [!NOTE]
+> If you wish to use the test suite on Windows, make sure your `git` supports symbolic links, and your user has the right permissions. See [this Stack Overflow post](https://stackoverflow.com/questions/5917249/git-symbolic-links-in-windows/59761201#59761201) for further info.
+
 ### Usage:
 After installing `yadg`, you can extract data from single files of known filetypes using:
 

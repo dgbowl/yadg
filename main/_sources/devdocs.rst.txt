@@ -19,9 +19,11 @@ The project follows fairly standard developer practices. Every new feature shoul
 
 Testing
 ```````
-Tests are located in the ``tests`` folder of the repository, and are executed using ``pytest`` for every commit in every PR.
+Tests are located in the ``tests`` folder of the repository, and are executed using ``pytest`` for every commit in every PR. On Windows, make sure your git installation supports symbolic links, and your user is allowed to create them -- see `this Stack Overflow thread <https://stackoverflow.com/questions/5917249/git-symbolic-links-in-windows/59761201#59761201>`_ for further info.
 
-If a new test requires additional data (input files, schemas, etc.), they can be placed in a folder using the name of the test module (that is, ``test_yadg.py`` has its test files in ``test_yadg`` folder). Tests for new extractors should be added into separate test modules, using ``test_x_{extractor_name}.py`` nomenclature.
+If a new test requires additional data (input files, schemas, etc.), they can be placed in a folder using the name of the test module (that is, ``test_yadg.py`` has its test files in ``test_yadg`` folder). Tests for new extractors should be added into separate test modules, using ``test_x_{extractor_name}`` nomenclature.
+
+If you wish to reuse such additional files between different test modules, avoid copying them. Please move that file into the ``tests/common`` directory instead, and use symbolic links to make it available in the individual test modules.
 
 A convenient testing function :func:`compare_datatrees` is available in the :mod:`tests.utils` module. This function is useful for comparing two :class:`~xarray.DataTree` object, optionally including metadata.
 

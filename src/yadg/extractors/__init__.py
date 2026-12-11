@@ -234,8 +234,7 @@ def extract_from_zip(
 
 def jsonize_orig_meta(obj: DataTree):
     for v in obj.children.values():
-        if isinstance(v, DataTree):
-            jsonize_orig_meta(v)
+        jsonize_orig_meta(v)
     if "original_metadata" in obj.attrs:
         obj.attrs["original_metadata"] = json.dumps(obj.attrs["original_metadata"])
     if "fulldate" in obj.attrs:

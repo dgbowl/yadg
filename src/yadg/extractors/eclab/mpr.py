@@ -658,6 +658,9 @@ def extract_raw_bytes(
     metadata = {"settings": settings, "params": params}
 
     ds = split_control(ds)
+
+    # Build uncertainties in a dict first, then put in dataset
+    uncertainties: dict[str, DataArray] = {}
     E_range_max = params.get("E range max (V)", [float("inf")])
     E_range_min = params.get("E range min (V)", [float("-inf")])
     Erange = max([a - b for a, b in zip(E_range_max, E_range_min)])
@@ -667,17 +670,17 @@ def extract_raw_bytes(
         else 1.0
     )
     val, attrs = get_unc("control_V", Erange)
-    ds["control_V_uncertainty"] = DataArray(val, attrs=attrs)
+    uncertainties["control_V_uncertainty"] = DataArray(val, attrs=attrs)
     relE = val / Erange
     val, attrs = get_unc("control_I", Irange)
-    ds["control_I_uncertainty"] = DataArray(val, attrs=attrs)
+    uncertainties["control_I_uncertainty"] = DataArray(val, attrs=attrs)
     relI = val / Irange
     rel = max(relI, relE)
 
     for k in {"V", "<V>", "I", "<I>"}:
         if k in ds:
             val, attrs = get_unc(k, Irange if "I" in k else Erange)
-            ds[f"{k}_uncertainty"] = DataArray(val, attrs=attrs)
+            uncertainties[f"{k}_uncertainty"] = DataArray(val, attrs=attrs)
 
     for k in ds:
         if k in {"V", "<V>", "I", "<I>", "control_V", "control_I"}:
@@ -695,7 +698,10 @@ def extract_raw_bytes(
             "yadg_uncertainty_distribution": "normal",
             "yadg_uncertainty_source": "estimate",
         }
-        ds[ku] = DataArray(rel, attrs=attrs)
+        uncertainties[ku] = DataArray(rel, attrs=attrs)
+
+    # Copy uncertainty columns once
+    ds = ds.assign(uncertainties)
 
     if log is None:
         logger.warning("No 'log' module present in mpr file. Timestamps incomplete.")

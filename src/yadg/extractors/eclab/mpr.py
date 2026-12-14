@@ -697,6 +697,9 @@ def extract_raw_bytes(
         }
         ds[ku] = DataArray(rel, attrs=attrs)
 
+    if loop is not None:
+        metadata["loops"] = loop["indexes"].tolist()
+
     if log is None:
         logger.warning("No 'log' module present in mpr file. Timestamps incomplete.")
         start_time = 0

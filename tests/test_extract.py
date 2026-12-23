@@ -1,9 +1,12 @@
-import pytest
 import os
-from dgbowl_schemas.yadg.dataschema import ExtractorFactory
-from yadg.extractors import extract, extract_from_bytes
-import xarray as xr
 from pathlib import Path
+
+import pytest
+import xarray as xr
+from dgbowl_schemas.yadg.dataschema_7_0 import ExtractorFactory
+
+from yadg.extractors import extract, extract_from_bytes
+
 from .utils import compare_datatrees
 
 

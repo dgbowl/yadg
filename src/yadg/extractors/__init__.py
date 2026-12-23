@@ -4,13 +4,14 @@ import logging
 import os
 import tempfile
 import zipfile
-from dgbowl_schemas.yadg.dataschema import ExtractorFactory, FileType
 from functools import singledispatch
 from pathlib import Path
 from typing import Any
-from xarray import DataTree
-from yadg import dgutils
 
+from dgbowl_schemas.yadg.dataschema_7_0 import ExtractorFactory, FileType
+from xarray import DataTree
+
+from yadg import dgutils
 
 logger = logging.getLogger(__name__)
 

@@ -1,8 +1,9 @@
-from packaging.version import Version
 import logging
 import os
+
 from dgbowl_schemas.yadg import to_dataschema
-from dgbowl_schemas.yadg.dataschema import DataSchema
+from dgbowl_schemas.yadg.dataschema_7_0 import DataSchema
+from packaging.version import Version
 from pydantic import BaseModel
 
 __latest_dataschema__ = "7.0"

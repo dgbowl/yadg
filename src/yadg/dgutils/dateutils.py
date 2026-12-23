@@ -1,17 +1,17 @@
+import datetime
+import json
+import logging
 import os
 import pickle
-import json
-import datetime
-import dateutil.parser
-import logging
+from typing import Callable, Iterable, Mapping
 from zoneinfo import ZoneInfo
-import numpy as np
-from pydantic import BaseModel
-from typing import Callable, Mapping, Iterable
-from xarray import Dataset
-from dgbowl_schemas.yadg.dataschema_5_0.externaldate import ExternalDate
-from dgbowl_schemas.yadg.dataschema_5_0.timestamp import TimestampSpec
 
+import dateutil.parser
+import numpy as np
+from dgbowl_schemas.yadg.dataschema_7_0.externaldate import ExternalDate
+from dgbowl_schemas.yadg.dataschema_7_0.timestamp import TimestampSpec
+from pydantic import BaseModel
+from xarray import Dataset
 
 logger = logging.getLogger(__name__)
 
@@ -253,7 +253,7 @@ def complete_timestamps(
 
     The ``externaldate`` specification is as follows:
 
-    .. autopydantic_model:: dgbowl_schemas.yadg.dataschema_5_0.externaldate.ExternalDate
+    .. autopydantic_model:: dgbowl_schemas.yadg.dataschema_7_0.externaldate.ExternalDate
        :noindex:
 
     The ``using`` key specifies how an external timestamp is created. Only one entry in

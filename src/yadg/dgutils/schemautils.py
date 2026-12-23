@@ -1,8 +1,9 @@
-from packaging.version import Version
 import logging
 import os
+
 from dgbowl_schemas.yadg import to_dataschema
-from dgbowl_schemas.yadg.dataschema import DataSchema
+from dgbowl_schemas.yadg.dataschema_7_0 import DataSchema
+from packaging.version import Version
 from pydantic import BaseModel
 
 __latest_dataschema__ = "7.0"
@@ -33,11 +34,9 @@ def update_schema(obj: list | dict | BaseModel) -> DataSchema:
         The updated and validated `"datagram"` or `"schema"`.
 
     """
-
     if isinstance(obj, list):
         logger.info("Coercing list-style DataSchema to dict")
         obj = {"version": "3.1", "steps": obj}
-
     if isinstance(obj, dict):
         logger.info("Updating dict-style DataSchema")
         newobj = to_dataschema(**obj)
@@ -47,13 +46,20 @@ def update_schema(obj: list | dict | BaseModel) -> DataSchema:
     else:
         raise ValueError(f"Supplied object is of incorrect type: {type(obj)}")
 
-    maxver = Version(__latest_dataschema__)
-    while hasattr(newobj, "update"):
-        temp = newobj.update()
-        if hasattr(temp, "version"):
-            if Version(temp.version) > maxver:
-                break
-        newobj = temp
+    version = getattr(newobj, "version", None)
+    if version is not None and Version(version) > Version(__latest_dataschema__):
+        msg = (
+            f"DataSchema version {version} is not supported by this version of yadg, "
+            f"which supports versions up to {__latest_dataschema__}."
+        )
+        raise ValueError(msg)
+
+    # Call update() until DataSchema is the dataschema_7_0 object
+    while not isinstance(newobj, DataSchema):
+        assert hasattr(newobj, "update")  # noqa: S101
+        assert callable(newobj.update)  # noqa: S101
+        newobj = newobj.update()
+
     return newobj
 
 

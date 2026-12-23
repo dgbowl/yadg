@@ -80,7 +80,10 @@ def check_attrs(ret: dict, ref: dict):
             raise AssertionError(
                 f"Metadata entry {k!r} is not allowed at this level of DataTree."
             )
-        assert ret[k] == ref[k]
+        if k == "yadg_extract_Extractor":
+            assert json.loads(ret[k]) == json.loads(ref[k])
+        else:
+            assert ret[k] == ref[k], str(k)
 
 
 def check_file(fname, kwargs, func):

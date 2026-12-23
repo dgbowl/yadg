@@ -1,10 +1,13 @@
-import pytest
 import os
 import pickle
-from yadg.extractors.fhimcpt.csv import extract
-from dgbowl_schemas.yadg.dataschema_6_0.filetype import FHI_csv
-from .utils import compare_datatrees
 from pathlib import Path
+
+import pytest
+from dgbowl_schemas.yadg.dataschema_7_0.filetype import FHI_csv
+
+from yadg.extractors.fhimcpt.csv import extract
+
+from .utils import compare_datatrees
 
 
 @pytest.mark.parametrize(

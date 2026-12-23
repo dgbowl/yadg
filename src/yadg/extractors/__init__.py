@@ -8,7 +8,11 @@ from functools import singledispatch
 from pathlib import Path
 from typing import Any
 
-from dgbowl_schemas.yadg.dataschema_7_0.filetype import ExtractorFactory, FileTypeNames, FileTypes
+from dgbowl_schemas.yadg.dataschema_7_0.filetype import (
+    ExtractorFactory,
+    FileTypeNames,
+    FileTypes,
+)
 from xarray import DataTree
 
 from yadg import dgutils

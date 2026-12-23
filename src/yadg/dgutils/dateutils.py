@@ -253,7 +253,7 @@ def complete_timestamps(
 
     The ``externaldate`` specification is as follows:
 
-    .. autopydantic_model:: dgbowl_schemas.yadg.dataschema_5_0.externaldate.ExternalDate
+    .. autopydantic_model:: dgbowl_schemas.yadg.dataschema_7_0.externaldate.ExternalDate
        :noindex:
 
     The ``using`` key specifies how an external timestamp is created. Only one entry in

@@ -8,7 +8,7 @@ from functools import singledispatch
 from pathlib import Path
 from typing import Any
 
-from dgbowl_schemas.yadg.dataschema_7_0 import ExtractorFactory, FileType
+from dgbowl_schemas.yadg.dataschema_7_0.filetype import ExtractorFactory, FileTypeNames, FileTypes
 from xarray import DataTree
 
 from yadg import dgutils
@@ -17,12 +17,12 @@ logger = logging.getLogger(__name__)
 
 
 def extract(
-    filetype: str,
+    filetype: FileTypeNames,
     path: Path | str,
-    timezone: str = None,
-    encoding: str = None,
-    locale: str = None,
-    suffix: str = None,
+    timezone: str | None = None,
+    encoding: str | None = None,
+    locale: str | None = None,
+    suffix: str | None = None,
     **kwargs: dict,
 ) -> DataTree:
     """
@@ -75,7 +75,7 @@ def extract(
 
 def extract_from_path(
     source: Path,
-    extractor: FileType,
+    extractor: FileTypes,
     **kwargs: dict,
 ) -> DataTree:
     """
@@ -119,7 +119,7 @@ def extract_from_path(
 
 def extract_from_bytes(
     source: bytes,
-    extractor: FileType,
+    extractor: FileTypes,
     **kwargs: dict,
 ) -> DataTree:
     """
@@ -162,7 +162,7 @@ def extract_from_bytes(
 
 def extract_from_zip(
     source: Path,
-    extractor: FileType,
+    extractor: FileTypes,
     ignore_merge_errors: bool = False,
     **kwargs: dict,
 ) -> DataTree:

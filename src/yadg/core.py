@@ -1,15 +1,16 @@
 import logging
+from pathlib import Path
+
+from pydantic import BaseModel
 from xarray import DataTree
 
-from dgbowl_schemas.yadg.dataschema import DataSchema
 from yadg import dgutils
-from pathlib import Path
 from yadg.extractors import extract_from_path
 
 logger = logging.getLogger(__name__)
 
 
-def process_schema(dataschema: DataSchema, strict_merge: bool = False) -> DataTree:
+def process_schema(dataschema: BaseModel, strict_merge: bool = False) -> DataTree:
     """
     The main :class:`DataSchema` processing function of yadg.
 
@@ -28,9 +29,7 @@ def process_schema(dataschema: DataSchema, strict_merge: bool = False) -> DataTr
         has to be identical. Defaults to ``False`` which means conflicts will be dropped.
 
     """
-
-    while hasattr(dataschema, "update"):
-        dataschema = dataschema.update()
+    dataschema = dgutils.update_schema(dataschema)
 
     root = DataTree()
     root.attrs = {

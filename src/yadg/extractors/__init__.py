@@ -6,48 +6,19 @@ import tempfile
 import zipfile
 from functools import singledispatch
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
-from dgbowl_schemas.yadg.dataschema import ExtractorFactory, FileType
+from dgbowl_schemas.yadg.dataschema import ExtractorFactory, FileTypes
+from dgbowl_schemas.yadg.dataschema_7_0.filetype import FileTypeNames
 from xarray import DataTree
 
 from yadg import dgutils
 
 logger = logging.getLogger(__name__)
 
-FiletypeName = Literal[
-    "agilent.ch",
-    "agilent.csv",
-    "agilent.dx",
-    "basic.csv",
-    "drycal.csv",
-    "drycal.rtf",
-    "drycal.txt",
-    "eclab.mpr",
-    "eclab.mpt",
-    "empalc.csv",
-    "empalc.xlsx",
-    "example",
-    "ezchrom.asc",
-    "ezchrom.dat",
-    "fhimcpt.csv",
-    "fhimcpt.vna",
-    "fusion.csv",
-    "fusion.json",
-    "panalytical.csv",
-    "panalytical.xrdml",
-    "panalytical.xy",
-    "phi.spe",
-    "picolog.tc08",
-    "quadstar.sac",
-    "tomato.json",
-    "touchstone.snp",
-    "yadg.json",
-]
-
 
 def extract(
-    filetype: FiletypeName,
+    filetype: FileTypeNames,
     path: Path | str,
     timezone: str | None = None,
     encoding: str | None = None,
@@ -105,7 +76,7 @@ def extract(
 
 def extract_from_path(
     source: Path,
-    extractor: FileType,
+    extractor: FileTypes,
     **kwargs: dict,
 ) -> DataTree:
     """
@@ -149,7 +120,7 @@ def extract_from_path(
 
 def extract_from_bytes(
     source: bytes,
-    extractor: FileType,
+    extractor: FileTypes,
     **kwargs: dict,
 ) -> DataTree:
     """
@@ -192,7 +163,7 @@ def extract_from_bytes(
 
 def extract_from_zip(
     source: Path,
-    extractor: FileType,
+    extractor: FileTypes,
     ignore_merge_errors: bool = False,
     **kwargs: dict,
 ) -> DataTree:

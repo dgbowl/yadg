@@ -7,7 +7,7 @@ Usage
 `````
 Available since ``yadg-3.0``. Deprecated since ``yadg-4.0``.
 
-.. autopydantic_model:: dgbowl_schemas.yadg.dataschema_6_0.filetype.FHI_csv
+.. autopydantic_model:: dgbowl_schemas.yadg.dataschema_7_0.filetype.FHI_csv
 
 Schema
 ``````
